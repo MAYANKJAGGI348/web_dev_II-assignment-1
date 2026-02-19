@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Event Dashboard - Black Theme</title>
+
+   
+</head>
+
+<body>
+
+<h1>🖤 Smart Event Dashboard</h1>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Add New Event</h2>
+
+        <input type="text" id="title" placeholder="Event Title">
+        <input type="date" id="date">
+
+        <select id="category">
+            <option>Conference</option>
+            <option>Workshop</option>
+            <option>Meeting</option>
+            <option>Birthday</option>
+        </select>
+
+        <textarea id="description" placeholder="Description"></textarea>
+
+        <button class="add-btn" onclick="addEvent()">Add Event</button>
+    </div>
+
+    
+    <div class="card">
+        <h2>My Events</h2>
+
+        <button class="clear-btn" onclick="clearEvents()">Clear All</button>
+        <button class="sample-btn" onclick="addSample()">Add Sample</button>
+
+        <p id="eventCount">Total Events: 0</p>
+
+        <div id="eventList"></div>
+    </div>
+
+</div>
+
+<!-- DOM DEMO -->
+<div class="dom-box">
+    <h2>DOM Manipulation Demo</h2>
+    <p id="keyDisplay">Press any key...</p>
+</div>
+
+<script>
+
+    function updateCount() {
+        let count = document.getElementById("eventList").children.length;
+        document.getElementById("eventCount").innerText = "Total Events: " + count;
+    }
+
+    function saveEvents() {
+        localStorage.setItem("events", document.getElementById("eventList").innerHTML);
+        updateCount();
+    }
+
+    window.onload = function() {
+        let saved = localStorage.getItem("events");
+        if (saved) {
+            document.getElementById("eventList").innerHTML = saved;
+        }
+        updateCount();
+    };
+
+    function addEvent() {
+
+        let title = document.getElementById("title").value;
+        let date = document.getElementById("date").value;
+        let category = document.getElementById("category").value;
+        let description = document.getElementById("description").value;
+
+        if (title === "" || date === "") {
+            alert("Please enter title and date!");
+            return;
+        }
+
+        let eventDiv = document.createElement("div");
+        eventDiv.className = "event";
+
+        eventDiv.innerHTML = `
+            <strong>${title}</strong> (${category})<br>
+            Date: ${date}<br>
+            ${description}
+            <button class="delete-btn" onclick="this.parentElement.remove(); saveEvents();">X</button>
+        `;
+
+        document.getElementById("eventList").appendChild(eventDiv);
+
+        document.getElementById("title").value = "";
+        document.getElementById("date").value = "";
+        document.getElementById("description").value = "";
+
+        saveEvents();
+    }
+
+    function clearEvents() {
+        document.getElementById("eventList").innerHTML = "";
+        saveEvents();
+    }
+
+    function addSample() {
+        document.getElementById("title").value = "Music Festival";
+        document.getElementById("date").value = "2026-04-15";
+        document.getElementById("category").value = "Conference";
+        document.getElementById("description").value = "Live DJ and fun activities";
+        addEvent();
+    }
+
+    document.addEventListener("keydown", function(event) {
+        document.getElementById("keyDisplay").innerText =
+            "You Pressed: " + event.key;
+    });
+
+</script>
+
+</body>
+</html>
